@@ -1,14 +1,14 @@
 #include <QtCore>
 #include "debug.h"
 #ifdef Q_OS_ANDROID
-#include <QAndroidJniEnvironment>
-#include <QAndroidJniObject>
+#include <QJniEnvironment>
+#include <QJniObject>
 #endif
 
 long AndroidNative::Debug::getNativeHeapSize()
 {
 #ifdef Q_OS_ANDROID
-    QAndroidJniEnvironment env;
+    QJniEnvironment env;
 
     jclass clazz = env->FindClass("android/os/Debug");
     if (clazz)
@@ -29,7 +29,7 @@ long AndroidNative::Debug::getNativeHeapSize()
 long AndroidNative::Debug::getNativeHeapAllocatedSize()
 {
 #ifdef Q_OS_ANDROID
-    QAndroidJniEnvironment env;
+    QJniEnvironment env;
 
     jclass clazz = env->FindClass("android/os/Debug");
     if (clazz)

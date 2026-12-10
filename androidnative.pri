@@ -1,7 +1,3 @@
-android {
-    QT += androidextras
-}
-
 QML_IMPORT_PATH += $$PWD
 
 INCLUDEPATH += $$PWD/cpp

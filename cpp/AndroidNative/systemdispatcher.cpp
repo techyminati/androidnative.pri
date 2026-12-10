@@ -15,8 +15,8 @@ QString SystemDispatcher::ACTIVITY_RESULT_MESSAGE = "Activity.onActivityResult";
 static bool registerNativesCalled = false;
 
 #ifdef Q_OS_ANDROID
-#include <QAndroidJniObject>
-#include <QAndroidJniEnvironment>
+#include <QJniObject>
+#include <QJniEnvironment>
 
 #define JCLASS_Name "androidnative/SystemDispatcher"
 #define DISPATCH_SIGNATURE "(Ljava/lang/String;Ljava/util/Map;)V"
@@ -25,13 +25,13 @@ static bool registerNativesCalled = false;
 static QVariantMap createVariantMap(jobject data);
 static jobject createHashMap(const QVariantMap &data);
 
-static QVariant convertToQVariant(QAndroidJniObject value) {
+static QVariant convertToQVariant(QJniObject value) {
     QVariant v;
     if (!value.isValid()) {
         return v;
     }
 
-    QAndroidJniEnvironment env;
+    QJniEnvironment env;
 
     jclass jclass_of_string = env->FindClass("java/lang/String");
     jclass jclass_of_integer = env->FindClass("java/lang/Integer");
@@ -60,7 +60,7 @@ static QVariant convertToQVariant(QAndroidJniObject value) {
         QVariantList list;
         int count = value.callMethod<jint>("size","()I");
         for (int i = 0 ; i < count ; i++) {
-            QAndroidJniObject item = value.callObjectMethod("get","(I)Ljava/lang/Object;",i);
+            QJniObject item = value.callObjectMethod("get","(I)Ljava/lang/Object;",i);
             list.append(convertToQVariant(item));
         }
         v = list;
@@ -83,7 +83,7 @@ static QVariant convertToQVariant(QAndroidJniObject value) {
 static QVariantMap createVariantMap(jobject data) {
     QVariantMap res;
 
-    QAndroidJniEnvironment env;
+    QJniEnvironment env;
     /* Reference : https://community.oracle.com/thread/1549999 */
 
     // Get the HashMap Class
@@ -119,9 +119,9 @@ static QVariantMap createVariantMap(jobject data) {
 
     while (env->CallBooleanMethod(jobject_of_iterator, hasNextMethod) ) {
         jobject jEntry = env->CallObjectMethod(jobject_of_iterator,nextMethod);
-        QAndroidJniObject entry = QAndroidJniObject(jEntry);
-        QAndroidJniObject key = entry.callObjectMethod("getKey","()Ljava/lang/Object;");
-        QAndroidJniObject value = entry.callObjectMethod("getValue","()Ljava/lang/Object;");
+        QJniObject entry = QJniObject(jEntry);
+        QJniObject key = entry.callObjectMethod("getKey","()Ljava/lang/Object;");
+        QJniObject value = entry.callObjectMethod("getValue","()Ljava/lang/Object;");
         QString k = key.toString();
 
         QVariant v = convertToQVariant(value);
@@ -151,19 +151,19 @@ static QVariantMap createVariantMap(jobject data) {
 
 static jobject convertToJObject(QVariant v) {
     jobject res = 0;
-    QAndroidJniEnvironment env;
+    QJniEnvironment env;
 
-    if (v.type() == QVariant::String) {
+    if (v.typeId() == QMetaType::QString) {
         QString str = v.toString();
         res = env->NewStringUTF(str.toLocal8Bit().data());
-    } else if (v.type() == QVariant::Int) {
+    } else if (v.typeId() == QMetaType::Int) {
         jclass integerClass = env->FindClass("java/lang/Integer");
         jmethodID integerConstructor = env->GetMethodID(integerClass, "<init>", "(I)V");
 
         res = env->NewObject(integerClass,integerConstructor,v.toInt());
 
         env->DeleteLocalRef(integerClass);
-    } else if (v.type() == QVariant::LongLong) {
+    } else if (v.typeId() == QMetaType::LongLong) {
         jclass longClass = env->FindClass("java/lang/Long");
         jmethodID longConstructor = env->GetMethodID( longClass, "<init>", "(J)V");
 
@@ -171,7 +171,7 @@ static jobject convertToJObject(QVariant v) {
 
         env->DeleteLocalRef(longClass);
 
-    } else if (v.type() == QVariant::Double) {
+    } else if (v.typeId() == QMetaType::Double) {
         jclass doubleClass = env->FindClass("java/lang/Double");
         jmethodID doubleConstructor = env->GetMethodID( doubleClass, "<init>", "(D)V");
 
@@ -179,7 +179,7 @@ static jobject convertToJObject(QVariant v) {
 
         env->DeleteLocalRef(doubleClass);
 
-    } else if (v.type() == QVariant::Bool) {
+    } else if (v.typeId() == QMetaType::Bool) {
         jclass booleanClass = env->FindClass("java/lang/Boolean");
         jmethodID booleanConstructor = env->GetMethodID(booleanClass,"<init>","(Z)V");
 
@@ -187,9 +187,9 @@ static jobject convertToJObject(QVariant v) {
 
         env->DeleteLocalRef(booleanClass);
 
-    } else if (v.type() == QVariant::Map) {
+    } else if (v.typeId() == QMetaType::QVariantMap) {
         res = createHashMap(v.toMap());
-    } else  if (v.type() == QVariant::List){
+    } else  if (v.typeId() == QMetaType::QVariantList){
         QVariantList list = v.value<QVariantList>();
         jclass arrayListClass = env->FindClass("java/util/ArrayList");
         jmethodID init = env->GetMethodID(arrayListClass, "<init>", "(I)V");
@@ -206,13 +206,13 @@ static jobject convertToJObject(QVariant v) {
 
         env->DeleteLocalRef(arrayListClass);
     } else {
-        qWarning() << "ANSystemDispatcher: Non-supported data type - " <<  v.type();
+        qWarning() << "ANSystemDispatcher: Non-supported data type - " <<  v.typeName();
     }
     return res;
 }
 
 static jobject createHashMap(const QVariantMap &data) {
-    QAndroidJniEnvironment env;
+    QJniEnvironment env;
 
     jclass mapClass = env->FindClass("java/util/HashMap");
 
@@ -261,7 +261,7 @@ static void jniEmit(JNIEnv* env,jobject object,jstring name,jobject data) {
     Q_UNUSED(object);
     Q_UNUSED(env);
 
-    QAndroidJniObject tmp(name);
+    QJniObject tmp(name);
     QString str = tmp.toString();
 
     QVariantMap map;
@@ -323,11 +323,11 @@ void AndroidNative::SystemDispatcher::dispatch(QString type, QVariantMap message
         printInstruction();
     }
 
-    QAndroidJniEnvironment env;
+    QJniEnvironment env;
 
     jstring jType = env->NewStringUTF(type.toLocal8Bit().data());
     jobject jData = createHashMap(message);
-    QAndroidJniObject::callStaticMethod<void>(JCLASS_Name, "dispatch",
+    QJniObject::callStaticMethod<void>(JCLASS_Name, "dispatch",
                                               DISPATCH_SIGNATURE,
                                               jType,jData);
     env->DeleteLocalRef(jType);
@@ -369,7 +369,7 @@ void AndroidNative::SystemDispatcher::registerNatives()
 #ifdef Q_OS_ANDROID
     registerNativesCalled = true;
 
-    QAndroidJniEnvironment env;
+    QJniEnvironment env;
     jclass clazz = env->FindClass(JCLASS_Name);
     if (!clazz)
     {
@@ -397,7 +397,7 @@ void AndroidNative::SystemDispatcher::registerNatives()
         }
     }
 
-    QAndroidJniObject::callStaticMethod<void>(JCLASS_Name, "init",
+    QJniObject::callStaticMethod<void>(JCLASS_Name, "init",
                                               "()V");
 #endif
 }
