@@ -4,7 +4,7 @@ import android.app.Activity;
 import android.util.Log;
 import java.util.Map;
 
-import org.qtproject.qt5.android.QtNative;
+import org.qtproject.qt.android.QtNative;
 
 public class Toast {
     public static final String TOAST_MESSAGE = "androidnative.Toast.showToast";

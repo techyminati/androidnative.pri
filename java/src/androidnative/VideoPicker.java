@@ -1,5 +1,5 @@
 package androidnative;
-import org.qtproject.qt5.android.QtNative;
+import org.qtproject.qt.android.QtNative;
 import android.content.Intent;
 import android.content.Context;
 import android.util.Log;
@@ -65,7 +65,7 @@ public class VideoPicker {
 
     static void pickVideo(Map message) {
         Boolean multiple = false;
-        Activity activity = org.qtproject.qt5.android.QtNative.activity();
+        Activity activity = org.qtproject.qt.android.QtNative.activity();
 
         Intent intent = new Intent(Intent.ACTION_PICK, android.provider.MediaStore.Video.Media.EXTERNAL_CONTENT_URI);
         intent.setType("video/*");
@@ -88,7 +88,7 @@ public class VideoPicker {
         }
 
        Intent takeVideoIntent = new Intent(MediaStore.ACTION_VIDEO_CAPTURE);
-       Activity activity = org.qtproject.qt5.android.QtNative.activity();
+       Activity activity = org.qtproject.qt.android.QtNative.activity();
        if (takeVideoIntent.resolveActivity(activity.getPackageManager()) != null) {
            activity.startActivityForResult(takeVideoIntent, TAKE_VIDEO_ACTION );
        }
@@ -149,7 +149,7 @@ public class VideoPicker {
         ArrayList<String> list = new ArrayList(uris.size());
         ArrayList<String> thumbList = new ArrayList(uris.size());
 
-        Activity activity = org.qtproject.qt5.android.QtNative.activity();
+        Activity activity = org.qtproject.qt.android.QtNative.activity();
         for (int i = 0 ; i < uris.size() ; i++) {
 
             Uri uri = Uri.parse( Uri.decode(uris.get(i).toString()));
@@ -166,7 +166,7 @@ public class VideoPicker {
 
 
     static private void importVideoFromContentUri(Uri uri) {
-        Activity activity = org.qtproject.qt5.android.QtNative.activity();
+        Activity activity = org.qtproject.qt.android.QtNative.activity();
 
         String[] columns = { MediaStore.Video.Media.DATA };
 
@@ -292,7 +292,7 @@ public class VideoPicker {
 
 
     static private Uri resolveUri(Uri uri) {
-        Activity activity = org.qtproject.qt5.android.QtNative.activity();
+        Activity activity = org.qtproject.qt.android.QtNative.activity();
 
         String[] columns = { MediaStore.Video.Media.DATA };
 
@@ -315,7 +315,7 @@ public class VideoPicker {
     private static void broadcastToMediaScanner(Uri uri) {
         Intent mediaScanIntent = new Intent(Intent.ACTION_MEDIA_SCANNER_SCAN_FILE);
         mediaScanIntent.setData(uri);
-        Activity activity = org.qtproject.qt5.android.QtNative.activity();
+        Activity activity = org.qtproject.qt.android.QtNative.activity();
         activity.sendBroadcast(mediaScanIntent);
     }
 

@@ -14,7 +14,7 @@ import android.location.LocationManager;
 import android.provider.Settings;
 
 
-import org.qtproject.qt5.android.QtNative;
+import org.qtproject.qt.android.QtNative;
 
 import java.util.Map;
 import java.util.HashMap;
@@ -121,7 +121,7 @@ public class Util {
 
             // params are age , read , match , count
 
-            Activity activity = org.qtproject.qt5.android.QtNative.activity();
+            Activity activity = org.qtproject.qt.android.QtNative.activity();
 
             Uri uriSms = Uri.parse("content://sms/inbox");
             String[] projection = new String[] { "_id", "address", "date", "body" };
@@ -235,7 +235,7 @@ public class Util {
             number = (String) message.get("number") ;
             intent.setData(Uri.parse("tel:" + number ));
             Log.d(TAG , "called makeCall with number:" + number );
-            Activity activity = org.qtproject.qt5.android.QtNative.activity();
+            Activity activity = org.qtproject.qt.android.QtNative.activity();
             activity.startActivity(intent);
         }
     }
@@ -244,12 +244,12 @@ public class Util {
           Intent intent = new Intent();
           intent.setAction(Intent.ACTION_MAIN);
           intent.addCategory(Intent.CATEGORY_HOME);
-          Activity activity = org.qtproject.qt5.android.QtNative.activity();
+          Activity activity = org.qtproject.qt.android.QtNative.activity();
           activity.startActivity(intent);
     }
 
     static void getGPSStatus() {
-          Activity activity = org.qtproject.qt5.android.QtNative.activity();
+          Activity activity = org.qtproject.qt.android.QtNative.activity();
           LocationManager manager = (LocationManager) activity.getSystemService( activity.LOCATION_SERVICE );
           boolean gpsstatus = manager.isProviderEnabled( LocationManager.GPS_PROVIDER );
           Map reply = new HashMap();
@@ -259,7 +259,7 @@ public class Util {
 
     static void openGPSSettings() {
           Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
-          Activity activity = org.qtproject.qt5.android.QtNative.activity();
+          Activity activity = org.qtproject.qt.android.QtNative.activity();
           activity.startActivity(intent);
     }
 }

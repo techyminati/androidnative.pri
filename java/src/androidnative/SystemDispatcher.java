@@ -1,7 +1,7 @@
 // Author:  Ben Lau (https://github.com/benlau)
 package androidnative;
 import android.app.Activity;
-import org.qtproject.qt5.android.QtNative;
+import org.qtproject.qt.android.QtNative;
 import java.lang.String;
 import java.util.Map;
 import java.util.HashMap;

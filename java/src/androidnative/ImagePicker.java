@@ -1,5 +1,5 @@
 package androidnative;
-import org.qtproject.qt5.android.QtNative;
+import org.qtproject.qt.android.QtNative;
 import android.content.Intent;
 import android.util.Log;
 import android.app.Activity;
@@ -48,7 +48,7 @@ public class ImagePicker {
 
     static void pickImage(Map message) {
         Boolean multiple = false;
-        Activity activity = org.qtproject.qt5.android.QtNative.activity();
+        Activity activity = org.qtproject.qt.android.QtNative.activity();
 
         Intent intent = new Intent(Intent.ACTION_PICK, android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
 
@@ -85,7 +85,7 @@ public class ImagePicker {
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         intent.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
 
-        Activity activity = org.qtproject.qt5.android.QtNative.activity();
+        Activity activity = org.qtproject.qt.android.QtNative.activity();
         activity.startActivityForResult(intent,TAKE_PHOTO_ACTION);
     }
 
@@ -143,7 +143,7 @@ public class ImagePicker {
 
 
     static private void importImageFromContentUri(Uri uri) {
-        Activity activity = org.qtproject.qt5.android.QtNative.activity();
+        Activity activity = org.qtproject.qt.android.QtNative.activity();
 
         String[] columns = { MediaStore.Images.Media.DATA, MediaStore.Images.ImageColumns.ORIENTATION };
 
@@ -202,7 +202,7 @@ public class ImagePicker {
     }
 
     static private Uri resolveUri(Uri uri) {
-        Activity activity = org.qtproject.qt5.android.QtNative.activity();
+        Activity activity = org.qtproject.qt.android.QtNative.activity();
 
         String[] columns = { MediaStore.Images.Media.DATA, MediaStore.Images.ImageColumns.ORIENTATION};
 
@@ -228,7 +228,7 @@ public class ImagePicker {
         Intent mediaScanIntent = new Intent(Intent.ACTION_MEDIA_SCANNER_SCAN_FILE);
         mediaScanIntent.setData(uri);
 
-        Activity activity = org.qtproject.qt5.android.QtNative.activity();
+        Activity activity = org.qtproject.qt.android.QtNative.activity();
         activity.sendBroadcast(mediaScanIntent);
     }
 

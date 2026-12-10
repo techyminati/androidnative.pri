@@ -1,7 +1,7 @@
 package androidnative;
 
 import android.app.Activity;
-import org.qtproject.qt5.android.QtNative;
+import org.qtproject.qt.android.QtNative;
 import java.util.Map;
 import android.media.MediaScannerConnection;
 
@@ -25,7 +25,7 @@ public class MediaScanner {
     }
 
     static void scanFile(Map message) {
-        Activity activity = org.qtproject.qt5.android.QtNative.activity();
+        Activity activity = org.qtproject.qt.android.QtNative.activity();
 
         String path = (String) message.get("path");
 

@@ -17,7 +17,7 @@ import android.provider.MediaStore.Files ;
 
 
 
-import org.qtproject.qt5.android.QtNative;
+import org.qtproject.qt.android.QtNative;
 
 import java.util.Map;
 import java.util.HashMap;
@@ -58,7 +58,7 @@ public class Share {
     static void shareContent (Map message) {
 
         Intent shareIntent ;
-        Activity activity = org.qtproject.qt5.android.QtNative.activity();
+        Activity activity = org.qtproject.qt.android.QtNative.activity();
 
         boolean multiple = false;
 
@@ -187,7 +187,7 @@ public class Share {
     static Uri saveUrl (String urlString) {
 
             URL url;
-            Activity activity = org.qtproject.qt5.android.QtNative.activity();
+            Activity activity = org.qtproject.qt.android.QtNative.activity();
 
             File baseDir=activity.getExternalFilesDir(null);
             String fileName = Uri.parse(Uri.decode(urlString)).getLastPathSegment();
