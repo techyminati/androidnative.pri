@@ -37,7 +37,7 @@ Item {
 
     Connections {
         target: SystemDispatcher
-        onDispatched: {
+        function onDispatched(type, message) {
             if (type === m_CHOSEN_MESSAGE) {
                 imageUrls = message.imageUrls;
                 imageUrl = imageUrls[0];

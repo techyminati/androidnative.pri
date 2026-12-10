@@ -42,7 +42,7 @@ Item {
 
     Connections {
         target: SystemDispatcher
-        onDispatched: {
+        function onDispatched(type, message) {
             if (type === m_CHOSEN_MESSAGE) {
                 videoUrls = message.videoUrls;
                  videoUrl = videoUrls[0];

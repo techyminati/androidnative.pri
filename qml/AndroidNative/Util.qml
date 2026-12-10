@@ -81,7 +81,7 @@ Item {
 
     Connections {
         target: SystemDispatcher
-        onDispatched: {
+        function onDispatched(type, message) {
             if (type === m_GOTSMS_MESSAGE ) {
                 smsMessages = message.messages ;
                 smsMessagesCount = message.messagesCount;
@@ -96,7 +96,7 @@ Item {
     Connections {
         target: Qt.application
 
-        onStateChanged: {
+        function onStateChanged() {
 
             // When the new activity of calling is launched the Qt application eventually
             // gets suspended , just before suspension of the app the state changes to
